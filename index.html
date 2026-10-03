@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MiniShop</h1>
+        </header>
+
+        <main>
+            <section class="card">
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    
+                    <div class="form-group">
+                        <label for="name">Product Name</label>
+                        <input type="text" id="name" placeholder="e.g. Wireless Mouse" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="number" id="price" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stock">Stock</label>
+                        <input type="number" id="stock" min="0" placeholder="0" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn">Add Product</button>
+                        <button type="button" id="cancel-btn" class="hidden btn-secondary">Cancel Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <div id="empty-message" class="hidden">
+                    <p>It's quiet here. There are no products in your inventory yet!</p>
+                </div>
+
+                <div class="table-container">
+                    <table id="product-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list">
+                            <!-- Products will be generated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- External script loaded after HTML is parsed -->
+    <script src="app.js" defer></script>
+</body>
+</html>
