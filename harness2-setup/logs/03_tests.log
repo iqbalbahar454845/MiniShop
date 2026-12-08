@@ -1,0 +1,98 @@
+### Tue Dec  8 04:34:35 UTC 2026 python -m pytest tests -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/user/harness2/.venv/bin/python
+rootdir: /home/user/harness2
+configfile: pyproject.toml
+collecting ... collected 70 items
+
+tests/test_baseline_judge.py::BaselineJudgeTests::test_absent_grade_fields_do_not_count_as_a_completed_grade PASSED [  1%]
+tests/test_baseline_judge.py::BaselineJudgeTests::test_missing_numerator_is_ungraded_for_baseline_and_selected_runs 
+tests/test_baseline_judge.py::BaselineJudgeTests::test_missing_numerator_is_ungraded_for_baseline_and_selected_runs PASSED [  2%]
+tests/test_baseline_judge.py::BaselineJudgeTests::test_missing_or_nonpositive_criteria_are_ungraded 
+tests/test_baseline_judge.py::BaselineJudgeTests::test_missing_or_nonpositive_criteria_are_ungraded PASSED [  4%]
+tests/test_baseline_judge.py::BaselineJudgeTests::test_positive_criteria_preserve_zero_partial_and_full_scores 
+tests/test_baseline_judge.py::BaselineJudgeTests::test_positive_criteria_preserve_zero_partial_and_full_scores PASSED [  5%]
+tests/test_baseline_judge.py::BaselineJudgeTests::test_selected_run_uses_the_same_criteria_contract 
+tests/test_baseline_judge.py::BaselineJudgeTests::test_selected_run_uses_the_same_criteria_contract PASSED [  7%]
+tests/test_env_example.py::EnvExampleTests::test_documented_copy_loads_an_unconfigured_example PASSED [  8%]
+tests/test_env_example.py::EnvExampleTests::test_existing_file_loading_preserves_shell_precedence PASSED [ 10%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_clean_rollout_is_left_alone PASSED [ 11%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_crashed_rollout_says_so PASSED [ 12%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_note_survives_an_unterminated_last_event PASSED [ 14%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_retried_attempt_keeps_its_own_note PASSED [ 15%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_rollout_stopped_at_the_time_limit_says_so PASSED [ 17%]
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_signal_wording 
+tests/test_jobbench_killed_rollout.py::KilledRolloutTests::test_signal_wording PASSED [ 18%]
+tests/test_jobbench_rollout_isolation.py::RolloutIsolationTests::test_fence_blocks_other_rollouts_but_keeps_own_dirs_and_tmp PASSED [ 20%]
+tests/test_jobbench_rollout_isolation.py::RolloutIsolationTests::test_installed_commands_stay_on_path PASSED [ 21%]
+tests/test_jobbench_rollout_isolation.py::RolloutIsolationTests::test_later_rollout_cannot_see_earlier_installs_or_temp_files PASSED [ 22%]
+tests/test_jobbench_rollout_isolation.py::RolloutIsolationTests::test_retry_starts_from_a_clean_sandbox PASSED [ 24%]
+tests/test_jobbench_rollout_isolation.py::RolloutIsolationTests::test_temp_dir_leaves_room_for_unix_socket_paths PASSED [ 25%]
+tests/test_jobbench_worker_failure.py::JobbenchWorkerFailureTests::test_existing_transport_failure_control_stays_ungraded PASSED [ 27%]
+tests/test_jobbench_worker_failure.py::JobbenchWorkerFailureTests::test_partial_worker_failure_does_not_lower_a_mixed_score PASSED [ 28%]
+tests/test_jobbench_worker_failure.py::JobbenchWorkerFailureTests::test_valid_full_credit_control_is_graded PASSED [ 30%]
+tests/test_jobbench_worker_failure.py::JobbenchWorkerFailureTests::test_valid_zero_control_is_graded PASSED [ 31%]
+tests/test_jobbench_worker_failure.py::JobbenchWorkerFailureTests::test_worker_exception_is_ungraded_and_quarantined PASSED [ 32%]
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_agreeing_repeated_fences_are_a_valid_grade PASSED [ 34%]
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_ambiguity_exhaustion_never_writes_a_score PASSED [ 35%]
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_conflicting_fenced_verdicts_retry_before_writing_a_score PASSED [ 37%]
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_existing_unfenced_ambiguity_guard_remains_active PASSED [ 38%]
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_fail_verdict_controls 
+tests/test_lab_judge_patch.py::LabJudgePatchTests::test_fail_verdict_controls PASSED [ 40%]
+tests/test_lab_nested_deliverables.py::LabNestedDeliverableTests::test_basename_request_reads_nested_artifact PASSED [ 41%]
+tests/test_lab_nested_deliverables.py::LabNestedDeliverableTests::test_declared_relative_path_keeps_its_identity PASSED [ 42%]
+tests/test_lab_nested_deliverables.py::LabNestedDeliverableTests::test_distinct_nested_files_with_the_same_basename PASSED [ 44%]
+tests/test_lab_nested_deliverables.py::LabNestedDeliverableTests::test_no_deliverable_list_control PASSED [ 45%]
+tests/test_lab_nested_deliverables.py::LabNestedDeliverableTests::test_root_file_control PASSED [ 47%]
+tests/test_proposer_failures.py::ProposerFailureTests::test_legacy_ok_summary_without_discriminator_still_skips PASSED [ 48%]
+tests/test_proposer_failures.py::ProposerFailureTests::test_one_failed_stage_only_fails_its_mode 
+tests/test_proposer_failures.py::ProposerFailureTests::test_one_failed_stage_only_fails_its_mode PASSED [ 50%]
+tests/test_proposer_failures.py::ProposerFailureTests::test_outage_is_partial_then_healthy_rerun_succeeds_and_skips 
+tests/test_proposer_failures.py::ProposerFailureTests::test_outage_is_partial_then_healthy_rerun_succeeds_and_skips PASSED [ 51%]
+tests/test_proposer_failures.py::ProposerFailureTests::test_rejected_edit_then_outage_preserves_both_attempts_and_costs PASSED [ 52%]
+tests/test_proposer_failures.py::ProposerFailureTests::test_rejected_edits_keep_successful_fallback_and_resume 
+tests/test_proposer_failures.py::ProposerFailureTests::test_rejected_edits_keep_successful_fallback_and_resume PASSED [ 54%]
+tests/test_proposer_session_errors.py::ProposerSessionErrorsTests::test_session_error_rejects_partial_output_and_preserves_cost 
+tests/test_proposer_session_errors.py::ProposerSessionErrorsTests::test_session_error_rejects_partial_output_and_preserves_cost PASSED [ 55%]
+tests/test_proposer_session_errors.py::ProposerSessionErrorsTests::test_successful_file_and_stdout_answers_remain_usable 
+tests/test_proposer_session_errors.py::ProposerSessionErrorsTests::test_successful_file_and_stdout_answers_remain_usable PASSED [ 57%]
+tests/test_requested_mode_resume.py::RequestedModeResumeTests::test_valid_parallel_mode_resumes_when_sequential_selection_failed PASSED [ 58%]
+tests/test_runner_seed.py::RunnerSeedTests::test_actual_judge_and_report_consume_the_seeded_summary 
+tests/test_runner_seed.py::RunnerSeedTests::test_actual_judge_and_report_consume_the_seeded_summary PASSED [ 60%]
+tests/test_runner_seed.py::RunnerSeedTests::test_seed_reaches_every_stage_for_each_runner 
+tests/test_runner_seed.py::RunnerSeedTests::test_seed_reaches_every_stage_for_each_runner PASSED [ 61%]
+tests/test_runner_seed.py::RunnerSeedTests::test_seedless_workflow_keeps_its_existing_arguments PASSED [ 62%]
+tests/test_stage_retry.py::StageRetryTests::test_retry_keeps_the_rejected_attempts_edits 
+tests/test_stage_retry.py::StageRetryTests::test_retry_keeps_the_rejected_attempts_edits PASSED [ 64%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_configured_provider_keeps_its_key 
+tests/test_subprocess_env.py::SubprocessEnvTests::test_configured_provider_keeps_its_key PASSED [ 65%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_jobbench_opencode_runner_runs_as_script PASSED [ 67%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_lab_launchers_keep_only_their_own_keys 
+tests/test_subprocess_env.py::SubprocessEnvTests::test_lab_launchers_keep_only_their_own_keys PASSED [ 68%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_scrub_env_across_launchers 
+tests/test_subprocess_env.py::SubprocessEnvTests::test_scrub_env_across_launchers PASSED [ 70%]
+tests/test_task_input_identity.py::InputsFingerprintTests::test_digest_follows_file_contents_and_membership PASSED [ 71%]
+tests/test_task_input_identity.py::InputsFingerprintTests::test_digest_follows_the_prompt PASSED [ 72%]
+tests/test_task_input_identity.py::InputsFingerprintTests::test_digest_ignores_byproducts_and_missing_material PASSED [ 74%]
+tests/test_task_input_identity.py::InputsFingerprintTests::test_digest_is_stable_for_unchanged_inputs PASSED [ 75%]
+tests/test_task_input_identity.py::MarkerInputTests::test_caller_without_inputs_keeps_previous_behaviour PASSED [ 77%]
+tests/test_task_input_identity.py::MarkerInputTests::test_marker_refuses_reuse_under_changed_inputs PASSED [ 78%]
+tests/test_task_input_identity.py::MarkerInputTests::test_marker_without_inputs_stays_reusable PASSED [ 80%]
+tests/test_task_input_identity.py::SummaryInputTests::test_changed_prompt_is_not_resumed PASSED [ 81%]
+tests/test_task_input_identity.py::SummaryInputTests::test_changed_source_files_are_not_resumed PASSED [ 82%]
+tests/test_task_input_identity.py::SummaryInputTests::test_summary_without_inputs_is_not_invalidated PASSED [ 84%]
+tests/test_task_input_identity.py::SummaryInputTests::test_write_summary_drops_modes_from_an_older_input_identity PASSED [ 85%]
+tests/test_task_input_identity.py::RolloutReuseTests::test_changed_instructions_re_roll_the_rollout PASSED [ 87%]
+tests/test_task_input_identity.py::RolloutReuseTests::test_changed_source_files_re_roll_the_rollout PASSED [ 88%]
+tests/test_task_input_identity.py::RolloutReuseTests::test_unchanged_inputs_reuse_the_rollout PASSED [ 90%]
+tests/test_workflow.py::WorkflowTests::test_complete_evidence_and_library_prefix PASSED [ 91%]
+tests/test_workflow.py::WorkflowTests::test_failed_rejudge_keeps_grade_only_for_same_selection PASSED [ 92%]
+tests/test_workflow.py::WorkflowTests::test_failed_rerun_clears_stale_selections_in_summary PASSED [ 94%]
+tests/test_workflow.py::WorkflowTests::test_failed_selection_is_never_judged PASSED [ 95%]
+tests/test_workflow.py::WorkflowTests::test_invalid_proposal_retries_with_feedback_and_accumulates_cost PASSED [ 97%]
+tests/test_workflow.py::WorkflowTests::test_no_entry_stays_out_of_library_on_resume PASSED [ 98%]
+tests/test_workflow.py::WorkflowTests::test_recursion_budget_and_resume 
+tests/test_workflow.py::WorkflowTests::test_recursion_budget_and_resume PASSED [100%]
+
+=================== 70 passed, 73 subtests passed in 34.94s ====================
+exit=0

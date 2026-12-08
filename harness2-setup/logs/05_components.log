@@ -1,0 +1,60 @@
+### Tue Dec  8 04:36:18 UTC 2026 python -I inspect_components.py
+
+=== surface: opencode ===
+always_on        : ('systemprompt.md', 'guardrails.md', 'LongTermMEMORY.md', 'tool_descriptions/tool_guidance.md')
+always_on_max    : 24000 chars
+skill_dir        : skills
+plugin_dir       : plugin
+hooks_file       : None
+stubs            :
+   scripts/README.md                <!-- c7: deterministic helpers, run as `python3 scripts/<name>.py`. Ad
+   sub_agents/README.md             <!-- c5: delegated subagents, invoked with the `task` tool in their OW
+   plugin/README.md                 <!-- c8: OpenCode plugins. Acts INSIDE the tool loop -- the only lever
+   skills/README.md                 <!-- c6: reusable workflows loaded on demand via the `skill` tool. Add
+materialised tree: ['LongTermMEMORY.md', 'guardrails.md', 'plugin/README.md', 'scripts/README.md', 'skills/README.md', 'sub_agents/README.md', 'systemprompt.md', 'tool_descriptions/tool_guidance.md']
+editable-surface check (is_allowed):
+   c1 system prompt               systemprompt.md                               ALLOWED
+   c2 guardrails                  guardrails.md                                 ALLOWED
+   c3 memory                      LongTermMEMORY.md                             ALLOWED
+   c4 tool guidance               tool_descriptions/tool_guidance.md            ALLOWED
+   c5 subagents                   sub_agents/reviewer/AGENT.md                  ALLOWED
+   c6 skills                      skills/ledger-check/SKILL.md                  ALLOWED
+   c7 scripts                     scripts/summarize.py                          ALLOWED
+   c8 plugins                     plugin/enforce.ts                             ALLOWED
+forbidden paths (must all be rejected):
+   ../etc/passwd                  rejected
+   /etc/passwd                    rejected
+   .env                           rejected
+   scripts/../../x.py             rejected
+   random/notes.md                rejected
+
+=== surface: codex ===
+always_on        : ('AGENTS.md',)
+always_on_max    : 8000 chars
+skill_dir        : .agents/skills
+plugin_dir       : None
+hooks_file       : .codex/hooks.json
+stubs            :
+   scripts/README.md                <!-- c7: deterministic helpers, run as `python3 scripts/<name>.py`. Ad
+   sub_agents/README.md             <!-- c5: delegated codex agent roles, each spawned in its OWN context.
+   .codex/README.md                 <!-- c8: codex lifecycle hooks -- the only lever that acts INSIDE the 
+   .agents/skills/README.md         <!-- c6: reusable workflows. Add one as .agents/skills/<name>/SKILL.md
+materialised tree: ['.agents/skills/README.md', '.codex/README.md', 'AGENTS.md', 'scripts/README.md', 'sub_agents/README.md']
+editable-surface check (is_allowed):
+   c1-c4 always-on (AGENTS.md)    AGENTS.md                                     ALLOWED
+   c5 subagents                   sub_agents/reviewer/AGENT.md                  ALLOWED
+   c6 skills                      .agents/skills/ledger-check/SKILL.md          ALLOWED
+   c7 scripts                     scripts/summarize.py                          ALLOWED
+   c8 plugins/hooks               .codex/hooks.json                             ALLOWED
+forbidden paths (must all be rejected):
+   ../etc/passwd                  rejected
+   /etc/passwd                    rejected
+   .env                           rejected
+   scripts/../../x.py             rejected
+   random/notes.md                rejected
+
+=== validate() on a full 8-component OpenCode harness ===
+census: {'always_on_chars': 166, 'n_files': 8, 'skills': 1, 'sub_agents': 1, 'scripts': 1, 'plugins': 1}
+
+ALL COMPONENT CHECKS PASSED
+exit=0

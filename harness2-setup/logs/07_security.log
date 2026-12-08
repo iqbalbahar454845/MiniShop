@@ -1,0 +1,40 @@
+### Tue Dec  8 04:38:26 UTC 2026 security safeguard audit
+## 1. upstream source unmodified (pinned commit)
+6868817518876de8fd170c6a8354daca273b6191
+git status --porcelain (excluding ignored):
+git diff --stat:
+(empty above = no changes)
+## 2. no .env / credential files created
+none found
+## 3. model credential env vars present in this shell (names only)
+AWS_SECRET_ACCESS_KEY
+ANTHROPIC_BASE_URL
+AWS_ACCESS_KEY_ID
+AWS_CA_BUNDLE
+## 4. API spend recorded by harness2 across all demo runs (sum of stage usd)
+summary files=8 stages=60 total_usd=0.0
+## 5. secret scrubbing (SCRUB_ENV) and path-escape guards exercised by tests
+tests/test_subprocess_env.py::SubprocessEnvTests::test_configured_provider_keeps_its_key PASSED [ 65%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_jobbench_opencode_runner_runs_as_script PASSED [ 67%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_lab_launchers_keep_only_their_own_keys PASSED [ 68%]
+tests/test_subprocess_env.py::SubprocessEnvTests::test_scrub_env_across_launchers PASSED [ 70%]
+      2    ../etc/passwd                  rejected
+      2    .env                           rejected
+      2    /etc/passwd                    rejected
+      2    random/notes.md                rejected
+      2    scripts/../../x.py             rejected
+      2 forbidden paths (must all be rejected):
+## 6. .env is ignored by git
+.gitignore:2:.env	.env
+harness2-setup/runtime/vision-x/.gitignore:2:.env	harness2-setup/runtime/vision-x/.env
+## 7. lint (ruff, upstream config) - not installed in venv; run via uvx
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+All checks passed!
+## 8. upstream warnings intentionally left as-is (from README):
+README.md:168:Executor network access is unrestricted, and Codex runs with its sandbox
+docs/EXPERIMENTS.md:107:with its sandbox disabled, so apply restrictions at the network level, such as
+docs/SETUP.md:147:Codex runs with its sandbox disabled. Review the
+AWS_ACCESS_KEY_ID        in SCRUB_ENV=True  survives scrub_env()=False
+AWS_SECRET_ACCESS_KEY    in SCRUB_ENV=True  survives scrub_env()=False
+ANTHROPIC_BASE_URL       in SCRUB_ENV=True  survives scrub_env()=False
+AWS_CA_BUNDLE            in SCRUB_ENV=False survives scrub_env()=True

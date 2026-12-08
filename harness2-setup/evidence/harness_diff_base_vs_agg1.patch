@@ -1,0 +1,10 @@
+diff -ru base/scripts/summarize.py agg1/scripts/summarize.py
+--- base/scripts/summarize.py	2026-12-08 04:34:29.444576806 +0000
++++ agg1/scripts/summarize.py	2026-12-08 04:34:29.667320743 +0000
+@@ -4,5 +4,5 @@
+ 
+ with open(sys.argv[1]) as source:
+     amounts = [Decimal(row['amount']) for row in csv.DictReader(source)]
+-total = sum((amount for amount in amounts if amount > 0), Decimal(0))
++total = sum((amount for amount in amounts), Decimal(0))
+ print(f'Total: {total:.2f}')

@@ -1,0 +1,2 @@
+# The parent repo ignores *.log; keep this folder's execution evidence.
+!logs/*.log

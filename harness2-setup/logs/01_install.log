@@ -1,0 +1,57 @@
+### Tue Dec  8 04:34:08 UTC 2026 uv version
+uv 0.11.32 (x86_64-unknown-linux-gnu)
+### uv venv --python 3.12 .venv
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+### python version
+Python 3.12.3
+### uv pip install -e '.[render]'
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Resolved 8 packages in 328ms
+   Building harness2 @ file:///home/user/harness2
+Downloading pillow (6.8MiB)
+Downloading lxml (5.0MiB)
+ Downloaded pillow
+ Downloaded lxml
+      Built harness2 @ file:///home/user/harness2
+Prepared 8 packages in 1.00s
+Installed 8 packages in 3ms
+ + et-xmlfile==2.0.0
+ + harness2==0.1.0 (from file:///home/user/harness2)
+ + lxml==6.2.1
+ + openpyxl==3.1.5
+ + pillow==13.0.0
+ + python-pptx==1.0.2
+ + typing-extensions==4.16.0
+ + xlsxwriter==3.3.5
+### uv pip install pytest
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Resolved 5 packages in 158ms
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+Prepared 4 packages in 77ms
+Installed 5 packages in 5ms
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+### pip list
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Package           Version Editable project location
+----------------- ------- -------------------------
+et-xmlfile        2.0.0
+harness2          0.1.0   /home/user/harness2
+iniconfig         2.3.1
+lxml              6.2.1
+openpyxl          3.1.5
+packaging         26.4
+pillow            13.0.0
+pluggy            1.7.0
+pygments          2.21.0
+pytest            9.2.0
+python-pptx       1.0.2
+typing-extensions 4.16.0
+xlsxwriter        3.3.5

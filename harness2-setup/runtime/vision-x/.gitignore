@@ -1,0 +1,4 @@
+# Local-only state. The memory history persists via memory.bundle (tracked).
+.env
+runs/
+memory/
