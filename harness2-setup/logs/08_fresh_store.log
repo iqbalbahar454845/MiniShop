@@ -1,0 +1,8 @@
+### Tue Dec  8 04:38:49 UTC 2026 fresh store for Vision X
+store: /home/user/MiniShop/harness2-setup/scripts/../runtime/vision-x/memory
+82d7825 init empty memory store
+The bundle uses this hash algorithm: sha1
+-rw-r--r-- 1 root root 660 Dec  8 04:38 /home/user/MiniShop/harness2-setup/scripts/../runtime/vision-x/memory.bundle
+82d7825a9974bbe013fcf0196a0df2d3833379c3 refs/heads/main
+82d7825a9974bbe013fcf0196a0df2d3833379c3 refs/tags/snap-0
+82d7825a9974bbe013fcf0196a0df2d3833379c3 HEAD

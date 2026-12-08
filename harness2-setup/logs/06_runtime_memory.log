@@ -1,0 +1,45 @@
+### Tue Dec  8 04:39:57 UTC 2026 Vision X runtime + memory versioning test
+temp store: /tmp/tmp.rElKZJHmOz/store
+## negative check: activate without venv must fail
+harness2 venv not found at /nonexistent/.venv (set H2_DIR)
+ok: refused
+Vision X runtime: runs=/home/user/MiniShop/harness2-setup/runtime/vision-x/runs  python=Python 3.12.3
+## run 1: harness2-demo --output runs/smoke --k 1
+  [accounting] 1/2 ok           ledger-1
+  [accounting] 2/2 ok           ledger-2
+Local demo: 2 tasks completed; 0 failed. /home/user/MiniShop/harness2-setup/runtime/vision-x/runs/smoke/demo.json
+run1 {'done': 2, 'failed': 0, 'execution_count': 14, 'editor_calls': 16}
+## run 2: identical command (resume)
+  [accounting] 1/2 skipped      ledger-1
+  [accounting] 2/2 skipped      ledger-2
+Local demo: 2 tasks completed; 0 failed. /home/user/MiniShop/harness2-setup/runtime/vision-x/runs/smoke/demo.json
+run2 {'done': 2, 'failed': 0, 'execution_count': 0, 'editor_calls': 0}
+## memory init + snapshot good library
+store: /tmp/tmp.rElKZJHmOz/store
+2bb5009 init empty memory store
+snap-1 e33aeb4 demo k=1 library (good)
+ 26 files changed, 142 insertions(+)
+## corrupt: append a bad lesson to runs/smoke/library/k1/agg/accounting/harnesses/ledger-1/EXPERIENCE.md; delete runs/smoke/library/k1/seq/accounting/harnesses/ledger-2/EXPERIENCE.md
+snap-2 bb1e259 corrupted library (bad lesson, file deleted)
+ 2 files changed, 1 insertion(+), 20 deletions(-)
+## history
+bb1e259 2026-12-08 04:39:58 +0000 corrupted library (bad lesson, file deleted) (HEAD -> main, tag: snap-2)
+e33aeb4 2026-12-08 04:39:58 +0000 demo k=1 library (good) (tag: snap-1)
+2bb5009 2026-12-08 04:39:58 +0000 init empty memory store (tag: snap-0)
+before rollback: bad-lesson lines=1, deleted file present=no
+## rollback to snap-1
+restored /home/user/MiniShop/harness2-setup/runtime/vision-x/runs/smoke/library to snap-1 (e33aeb4)
+after rollback:  bad-lesson lines=0, deleted file present=yes
+ROLLBACK VERIFIED: library byte-identical to snap-1
+## invalid rollback target must be refused
+unknown revision: snap-99
+ok: refused
+## persistence: bundle, then restore into a fresh directory
+The bundle uses this hash algorithm: sha1
+-rw-r--r-- 1 root root 4314 Dec  8 04:39 /tmp/tmp.rElKZJHmOz/memory.bundle
+restored store from bundle
+bb1e259 (HEAD -> main, tag: snap-2, origin/main, origin/HEAD) corrupted library (bad lesson, file deleted)
+e33aeb4 (tag: snap-1) demo k=1 library (good)
+2bb5009 (tag: snap-0) init empty memory store
+BUNDLE VERIFIED: identical commit history; tags: snap-0 snap-1 snap-2 
+ALL RUNTIME/MEMORY CHECKS PASSED
